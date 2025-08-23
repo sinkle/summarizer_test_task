@@ -1,0 +1,27 @@
+
+[tool.poetry]
+name = "summarizer_test_task"
+description = "Store message and summarize last state"
+version = "0.1.0"
+authors = ["Kirill Chanov"]
+package-mode = false
+
+
+[tool.poetry.dependencies]
+python = "^3.12"
+tortoise-orm = "^0.25.1"
+fastapi = "^0.116.1"
+aerich = "^0.9.1"
+pydantic-settings = "^2.10.1"
+uvicorn = "^0.35.0"
+asyncpg = "^0.30.0"
+
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.aerich]
+tortoise_orm = "src.settings.TORTOISE_ORM"
+location = "./migrations"
+src_folder = "./."

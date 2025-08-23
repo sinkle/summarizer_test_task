@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+  app:
+    build: .
+    env_file: .env
+    environment:
+      AERICH_TORTOISE_ORM: src.settings.TORTOISE_ORM
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"

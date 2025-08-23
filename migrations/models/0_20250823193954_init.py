@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS "message" (
     "role" VARCHAR(9) NOT NULL,
     "content" TEXT NOT NULL,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "moderated" BOOL NOT NULL DEFAULT True,
+    "moderated" BOOL NOT NULL,
     "conversation_id" INT NOT NULL REFERENCES "conversation" ("id") ON DELETE CASCADE
 );
 COMMENT ON COLUMN "message"."role" IS 'USER: user\nASSISTANT: assistant';

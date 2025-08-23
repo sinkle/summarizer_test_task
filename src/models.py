@@ -18,7 +18,7 @@ class Message(Model):
     role = fields.CharEnumField(RoleEnum)
     content = fields.TextField()
     created_at = fields.DatetimeField(auto_now_add=True)
-    moderated = fields.BooleanField(default=True)
+    moderated = fields.BooleanField()
 
 
 class Summary(Model):

@@ -1,3 +1,4 @@
+from typing import Literal
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -9,6 +10,11 @@ class Settings(BaseSettings):
     POSTGRES_PASSWORD: str
     POSTGRES_PORT: str
     POSTGRES_HOST: str
+
+    LLM_PROVIDER: Literal["fake"] = "fake"
+
+    LLM_TIMEOUT_SECONDS: int = 3
+    SUMMARY_MAX_CHARS: int = 500
 
 
 settings = Settings()

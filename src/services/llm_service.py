@@ -1,4 +1,5 @@
 import asyncio
+from typing import Any
 from src.llm.adapter import LLMAdapter, FakeDeterministicLLM
 from src.settings import settings
 
@@ -17,7 +18,7 @@ class LLMService:
         except Exception:
             return False
 
-    async def summarize(self, messages: list[dict]) -> str:
+    async def summarize(self, messages: list[dict[str, Any]]) -> str:
         loop = asyncio.get_event_loop()
         try:
             return await asyncio.wait_for(

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, Header
+from fastapi import APIRouter, HTTPException
 
 from src.repositories.conversations import create_conversation, add_message, get_conversation
 from src.schemas.conversation import ConversationCreate, ConversationRead
